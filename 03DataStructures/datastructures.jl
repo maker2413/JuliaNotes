@@ -17,6 +17,13 @@ matrix[1, 3]
 
 matrix[5]
 
+multi_types = [
+    1, 1.0, 1//3, π,
+    'a', "Hello", [7 8 9]
+]
+
+typeof(multi_types)
+
 # Gives length of vector
 length(col_vec)
 

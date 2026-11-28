@@ -97,6 +97,31 @@ has many of the "standard" data structures that other languages have.
   #+RESULTS: column_major
   : 5
 
+  Unlike some languages Julia allows you to store different data types within
+  the same array! Even though this is possible best practice is to use the same
+  data type within an array, but let us at least give it a shot:
+  #+name:multi_type_array
+  #+begin_src julia :exports both :results output
+    multi_types = [
+        1, 1.0, 1//3, π,
+        'a', "Hello", [7 8 9]
+    ]
+
+    typeof(multi_types)
+  #+end_src
+
+  We can see that Julia let's us do this and our array has a type of ~Any~:
+  #+RESULTS: multi_type_array
+  : 7-element Vector{Any}:
+  :   1
+  :   1.0
+  :  1//3
+  :   π = 3.1415926535897...
+  :    'a': ASCII/Unicode U+0061 (category Ll: Letter, lowercase)
+  :    "Hello"
+  :    [7 8 9]
+  : Vector{Any} (alias for Array{Any, 1})
+
 ** Utility Functions
    Julia has some fantastic utility functions for working with vectors. To begin
    with there are ~length~ and ~sum~ functions for your vectors:
