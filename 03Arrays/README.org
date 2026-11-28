@@ -1,10 +1,10 @@
-#+TITLE: Data Structures
-#+PROPERTY: header-args:julia+ :tangle datastructures.jl
+#+TITLE: Arrays
+#+PROPERTY: header-args:julia+ :tangle arrays.jl
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
 
-This section will go over the various [[https://notes.ethancpost.com/data_structures.html][data structures]] present in Julia. Julia
-has many of the "standard" data structures that other languages have.
+This section will go over the array [[https://notes.ethancpost.com/data_structures.html][data structures]] present in Julia. Julia
+has many of the "standard" array capabilities that other languages have.
 
 * Arrays
   In Julia an array can have any number of dimensions. In Julia a one
