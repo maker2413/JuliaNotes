@@ -4,9 +4,33 @@
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
 
-This section will go over the Dictionary [[https://notes.ethancpost.com/data_structures.html][data structure]] present in Julia.
+This section will go over the Dictionary [[https://notes.ethancpost.com/data_structures.html][data structure]] present in Julia. In the
+last section we covered [[../04Tuples/README.org][NamedTuples]] and used a "name" to access a value of an
+element. This is an example of a key-value pair. Depending on the nature of your
+data it may be easy to access your data using a key rather than an index. That
+is where Dictionaries can shine if you need something like a NamedTuple, but for
+it to changeable.
+
+It is also worth noting that in some programming languages these are referred to
+as Hash Tables, but in Julia they are called Dictionaries.
 
 * Dictionaries
   #+begin_src julia :exports none :results none
     # ==========Dictionaries==========
   #+end_src
+  In Julia a Dictionary can be created with ~Dict()~ constructor. Julia also
+  let's you use ~Any~ data type for the key and ~Any~ data type for the
+  value. Not all languages allow this so let's look at an extreme example:
+  #+name: first_dict
+  #+begin_src julia :exports both :results value
+    dog = Dict(
+        "name" => :Miso,
+        :age => 5,
+        23 => "Border Collie"
+    )
+
+    typeof(dog)
+  #+end_src
+
+  #+RESULTS: first_dict
+  : Dict{Any, Any}
