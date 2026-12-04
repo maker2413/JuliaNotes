@@ -36,7 +36,7 @@ have ~println~ which prints out the given value and automatically adds a newline
 character (~\n~). We can also interpolate strings in Julia with ~$~. To try
 this out let's setup some quick variable, which we will discuss more later:
 #+name: vars
-#+begin_src julia :results none :session interpolation
+#+begin_src julia :results none
   # Setting up some variables
   first = "Dave"
   last = "Davidson"
@@ -44,7 +44,7 @@ this out let's setup some quick variable, which we will discuss more later:
 
 Then we can use those in ~print~ and ~println~ statements:
 #+name: interpolation
-#+begin_src julia :exports both :results output :session interpolation
+#+begin_src julia :exports both :results output
   print("First: $first ")
   println("Last: $last")
 #+end_src
@@ -55,11 +55,11 @@ This would give us:
 
 We can also achieve this by listing items separately with ~print~ or ~println~
 as these functions take multiple arguments:
-#+printing
-#+begin_src julia :exports both :session interpolation
+#+name: printing
+#+begin_src julia :exports both
   println("First: ", first, " Last: ", last)
 #+end_src
 
-The same output:x
-#+RESULTS:
+This gives the same output:
+#+RESULTS: printing
 : First: Dave Last: Davidson
