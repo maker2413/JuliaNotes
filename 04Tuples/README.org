@@ -4,13 +4,16 @@
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
 
-This section will go over the Tuple data [[https://notes.ethancpost.com/data_structures.html][data structure]] present in Julia. In the
-last section we learned how useful and flexible the Julia [[../03Arrays/README.org][Array]] can be, but
-using all of those features can take up a lot of memory and hurt the performance
-of your program. Sometimes you just a simple memory efficient way to handle your
-data. This is exactly when the Tuple can come in handy.
+This section will go over the Tuple and NamedTuple [[https://notes.ethancpost.com/data_structures.html][data structures]] present in
+Julia. In the last section we learned how useful and flexible the Julia [[../03Arrays/README.org][Array]]
+can be, but using all of those features can take up a lot of memory and hurt the
+performance of your program. Sometimes you just a simple memory efficient way to
+handle your data. This is exactly when the Tuple can come in handy.
 
 * Tuples
+  #+begin_src julia :exports none :results none
+    # ==========Tuples==========
+  #+end_src
   In Julia a Tuple can be constructed with a pair of parenthesis ~()~:
   #+name: first_tuple
   #+begin_src julia :exports both :results value
@@ -131,6 +134,9 @@ data. This is exactly when the Tuple can come in handy.
    : a: 3, b: 5
 
 * NamedTuple
+  #+begin_src julia :exports none :results none
+    # ==========NamedTuples==========
+  #+end_src
   A NamedTuple is a Tuple that has a name assigned to each of it's elements:
   #+name: named_tuple
   #+begin_src julia :exports both :results value

@@ -1,0 +1,12 @@
+#+TITLE: Dictionaries
+#+PROPERTY: header-args:julia :session dictionary
+#+PROPERTY: header-args:julia+ :tangle dictionary.jl
+#+PROPERTY: header-args:julia+ :results output
+#+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
+
+This section will go over the Dictionary [[https://notes.ethancpost.com/data_structures.html][data structure]] present in Julia.
+
+* Dictionaries
+  #+begin_src julia :exports none :results none
+    # ==========Dictionaries==========
+  #+end_src

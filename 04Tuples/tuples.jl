@@ -1,4 +1,6 @@
 #!/usr/bin/env julia
+# ==========Tuples==========
+
 dog = ("Miso", 5, "Border Collie")
 
 typeof(dog)
@@ -23,6 +25,8 @@ b = 3
 println("a: $a, b: $b")
 (a, b) = (b, a)
 println("a: $a, b: $b")
+
+# ==========NamedTuples==========
 
 cat = (
     name = "Mochi",
