@@ -1,4 +1,6 @@
 #!/usr/bin/env julia
+# ==========Arrays==========
+
 col_vec = [1, 2, 3]
 
 typeof(col_vec)
@@ -25,31 +27,28 @@ multi_types = [
 typeof(multi_types)
 
 # Gives length of vector
-length(col_vec)
+println(length(col_vec))
 
 # Sums ever item in vector
-sum(col_vec)
+println(sum(col_vec))
 
 col_vec = [1, 20, 3]
-
-sort(col_vec)
-
-sort(col_vec, rev=true)
-
-col_vec
-
-col_vec = [1, 20, 3]
-
-sort!(col_vec, rev=true)
-
-col_vec
-
-col_vec = [1, 20, 3]
-
-push!(col_vec, 100)
 
 println(col_vec)
+println(sort(col_vec))
+println(sort(col_vec, rev=true))
+println(col_vec)
 
+col_vec = [1, 20, 3]
+
+println(col_vec)
+sort!(col_vec, rev=true)
+println(col_vec)
+
+col_vec = [1, 20, 3]
+
+println(col_vec)
+push!(col_vec, 100)
+println(col_vec)
 pop!(col_vec)
-
 println(col_vec)

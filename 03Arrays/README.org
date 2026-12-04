@@ -8,12 +8,15 @@ This section will go over the array [[https://notes.ethancpost.com/data_structur
 has many of the "standard" array capabilities that other languages have.
 
 * Arrays
+  #+begin_src julia :exports none :results none
+    # ==========Arrays==========
+  #+end_src
   In Julia an array can have any number of dimensions. In Julia a one
   dimensional array is called a vector, or a column vector. A column vector is
   represented with square brackets and between the square brackets your data is
   separated by columns, these pieces of data are called elements:
   #+name: column_vector
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     col_vec = [1, 2, 3]
 
     typeof(col_vec)
@@ -23,16 +26,12 @@ has many of the "standard" array capabilities that other languages have.
   ~Vector{Int64}~. In Julia the ~Vector~ data type is an alias for a 1
   dimensional array:
   #+RESULTS: column_vector
-  : 3-element Vector{Int64}:
-  :  1
-  :  2
-  :  3
-  : Vector{Int64} (alias for Array{Int64, 1})
+  : Vector{Int64}
 
   In Julia you can also create a row vector, which is considered a 2 dimensional
   array (Matrix). To do this separate your data by spaces instead of commas:
   #+name: row_vector
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     row_vector = Float32[4.0 5.1 6.8]
 
     typeof(row_vector)
@@ -42,9 +41,7 @@ has many of the "standard" array capabilities that other languages have.
   dimensional array. We can also see that we declared that ~row_vector~ as a
   ~Float32~ data type array:
   #+RESULTS: row_vector
-  : 1×3 Matrix{Float32}:
-  :  4.0  5.1  6.8
-  : Matrix{Float32} (alias for Array{Float32, 2})
+  : Matrix{Float32}
 
   Julia uses 1 based index unlike most languages that are 0 based indexed. That
   means that to access the second item in an Array you would use =2=:
@@ -60,7 +57,7 @@ has many of the "standard" array capabilities that other languages have.
   We can also construct a Matrix with 2 rows and 3 columns by splitting our rows
   with a ~;~:
   #+name: matrix
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     matrix = [1 3 5; 2 4 6]
 
     typeof(matrix)
@@ -68,15 +65,12 @@ has many of the "standard" array capabilities that other languages have.
 
   We can see that this gives a 2 by 3 Matrix:
   #+RESULTS: matrix
-  : 2×3 Matrix{Int64}:
-  :  1  3  5
-  :  2  4  6
-  : Matrix{Int64} (alias for Array{Int64, 2})
+  : Matrix{Int64}
 
   To access an element in our Matrix we can index by row and the column like
   this:
   #+name: index_matrix
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     matrix[1, 3]
   #+end_src
 
@@ -90,7 +84,7 @@ has many of the "standard" array capabilities that other languages have.
   time. This means that since our Matrix has 3 columns with 2 rows the fifth
   element in our Matrix is the first row third column:
   #+name: column_major
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     matrix[5]
   #+end_src
 
@@ -102,7 +96,7 @@ has many of the "standard" array capabilities that other languages have.
   the same array! Even though this is possible best practice is to use the same
   data type within an array, but let us at least give it a shot:
   #+name:multi_type_array
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     multi_types = [
         1, 1.0, 1//3, π,
         'a', "Hello", [7 8 9]
@@ -113,15 +107,7 @@ has many of the "standard" array capabilities that other languages have.
 
   We can see that Julia let's us do this and our array has a type of ~Any~:
   #+RESULTS: multi_type_array
-  : 7-element Vector{Any}:
-  :   1
-  :   1.0
-  :  1//3
-  :   π = 3.1415926535897...
-  :    'a': ASCII/Unicode U+0061 (category Ll: Letter, lowercase)
-  :    "Hello"
-  :    [7 8 9]
-  : Vector{Any} (alias for Array{Any, 1})
+  : Vector{Any}
 
 ** Utility Functions
    Julia has some fantastic utility functions for working with vectors. To begin
@@ -129,10 +115,10 @@ has many of the "standard" array capabilities that other languages have.
    #+name: util_vector_1
    #+begin_src julia :exports both :results output
      # Gives length of vector
-     length(col_vec)
+     println(length(col_vec))
 
      # Sums ever item in vector
-     sum(col_vec)
+     println(sum(col_vec))
    #+end_src
 
    We can see that we have a length of 3 and a sum of 6:
@@ -148,33 +134,18 @@ has many of the "standard" array capabilities that other languages have.
    #+begin_src julia :exports both :results output
      col_vec = [1, 20, 3]
 
-     sort(col_vec)
-
-     sort(col_vec, rev=true)
-
-     col_vec
+     println(col_vec)
+     println(sort(col_vec))
+     println(sort(col_vec, rev=true))
+     println(col_vec)
    #+end_src
 
    We can see that this sorts our list in ascending and descending order:
    #+RESULTS: sort_vec
-   #+begin_example
-   3-element Vector{Int64}:
-     1
-    20
-     3
-   3-element Vector{Int64}:
-     1
-     3
-    20
-   3-element Vector{Int64}:
-    20
-     3
-     1
-   3-element Vector{Int64}:
-     1
-    20
-     3
-   #+end_example
+   : [1, 20, 3]
+   : [1, 3, 20]
+   : [20, 3, 1]
+   : [1, 20, 3]
 
    On thing worth noting in the previous example is that the sorting didn't
    change the actual vector array as our items are still =1=, =20=, and =3=. To
@@ -184,27 +155,15 @@ has many of the "standard" array capabilities that other languages have.
    #+begin_src julia :exports both :results output
      col_vec = [1, 20, 3]
 
+     println(col_vec)
      sort!(col_vec, rev=true)
-
-     col_vec
+     println(col_vec)
    #+end_src
 
    Now we can see that our sorting effected the actual array:
    #+RESULTS: sort_bang
-   #+begin_example
-   3-element Vector{Int64}:
-     1
-    20
-     3
-   3-element Vector{Int64}:
-    20
-     3
-     1
-   3-element Vector{Int64}:
-    20
-     3
-     1
-   #+end_example
+   : [1, 20, 3]
+   : [20, 3, 1]
 
    By convention in Julia using a bang in a function name informs the user that
    this is a destructive function (will mutate your input data in place). With
@@ -214,29 +173,16 @@ has many of the "standard" array capabilities that other languages have.
    #+begin_src julia :exports both :results output
      col_vec = [1, 20, 3]
 
-     push!(col_vec, 100)
-
      println(col_vec)
-
+     push!(col_vec, 100)
+     println(col_vec)
      pop!(col_vec)
-
      println(col_vec)
    #+end_src
 
    We can see that ~push~ appends an element to our array and ~pop~ removes and
    outputs the last element in our array:
    #+RESULTS: push_pop
-   #+begin_example
-   3-element Vector{Int64}:
-     1
-    20
-     3
-   4-element Vector{Int64}:
-      1
-     20
-      3
-    100
-   [1, 20, 3, 100]
-   100
-   [1, 20, 3]
-   #+end_example
+   : [1, 20, 3]
+   : [1, 20, 3, 100]
+   : [1, 20, 3]
