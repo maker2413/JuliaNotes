@@ -1,4 +1,5 @@
 #+TITLE: Hello World
+#+PROPERTY: header-args:julia :session hello
 #+PROPERTY: header-args:julia+ :tangle hello.jl
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"

@@ -1,9 +1,10 @@
 #+TITLE: Arrays
+#+PROPERTY: header-args:julia :session arrays
 #+PROPERTY: header-args:julia+ :tangle arrays.jl
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
 
-This section will go over the array [[https://notes.ethancpost.com/data_structures.html][data structures]] present in Julia. Julia
+This section will go over the array [[https://notes.ethancpost.com/data_structures.html][data structure]] present in Julia. Julia
 has many of the "standard" array capabilities that other languages have.
 
 * Arrays

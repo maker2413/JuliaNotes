@@ -1,4 +1,5 @@
 #+TITLE: Types
+#+PROPERTY: header-args:julia :session types
 #+PROPERTY: header-args:julia+ :tangle types.jl
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"

@@ -12,3 +12,4 @@ tense. So far I have been following this guide:
   - 1. :: [[./01HelloWorld/README.org][Hello World]]
   - 2. :: [[./02Types/README.org][Types]]
   - 3. :: [[./03Arrays/README.org][Arrays]]
+  - 4. :: [[./04Tuples/README.org][Tuples]]

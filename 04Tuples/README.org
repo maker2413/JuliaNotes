@@ -1,0 +1,12 @@
+#+TITLE: Tuples
+#+PROPERTY: header-args:julia :session tuple
+#+PROPERTY: header-args:julia+ :tangle tuples.jl
+#+PROPERTY: header-args:julia+ :results output
+#+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
+
+This section will go over the Tuple data [[https://notes.ethancpost.com/data_structures.html][data structure]] present in Julia. In the
+last section we learned how useful and flexible the Julia [[../03Arrays/README.org][Array]] can be, but
+using all of those features can take up a lot of memory and hurt the performance
+of your program. Sometimes you just a simple memory efficient way to handle your
+data. This is exactly when the Tuple can come in handy.
+
