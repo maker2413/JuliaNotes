@@ -10,3 +10,138 @@ using all of those features can take up a lot of memory and hurt the performance
 of your program. Sometimes you just a simple memory efficient way to handle your
 data. This is exactly when the Tuple can come in handy.
 
+* Tuples
+  In Julia a Tuple can be constructed with a pair of parenthesis ~()~:
+  #+name: first_tuple
+  #+begin_src julia :exports both :results output
+    dog = ("miso", 5, "border collie")
+
+    typeof(dog)
+  #+end_src
+
+  This gives us a Tuple that contains a String, an Int64, and a String:
+  #+RESULTS: first_tuple
+  : ("miso", 5, "border collie")
+  : 
+  : Tuple{String, Int64, String}
+
+  Just like an Array you can index into a Tuple like so:
+  #+name index_tuple
+  #+begin_src julia :exports both :results output
+    dog[1]
+  #+end_src
+
+  And just like Arrays in Julia they are 1 based indexed:
+  #+RESULTS:
+  : "miso"
+
+  Unlike an Array though Tuples are immutable meaning the values can not be
+  changed:
+  #+name: immutable_tuple
+  #+begin_src julia :exports both :results output
+    dog[1] = 7
+  #+end_src
+
+  We can see we get an error:
+  #+RESULTS: immutable_tuple
+  : ERROR: MethodError: no method matching setindex!(::Tuple{String, Int64, String}, ::Int64, ::Int64)
+  : The function `setindex!` exists, but no method is defined for this combination of argument types.
+  : Stacktrace:
+  :  [1] top-level scope
+  :    @ none:1
+
+  The order of the elements in a Tuple is also immutable:
+  #+name: immutable_order
+  #+begin_src julia :exports both :results output
+    sort(dog)
+  #+end_src
+
+  See that also throws an error:
+  #+RESULTS: immutable_order
+  #+begin_example
+  ERROR: MethodError: no method matching sort(::Tuple{String, Int64, String})
+  The function `sort` exists, but no method is defined for this combination of argument types.
+
+  Closest candidates are:
+    sort(!Matched::AbstractUnitRange)
+     @ Base range.jl:1428
+    sort(!Matched::AbstractRange)
+     @ Base range.jl:1431
+    sort(!Matched::AbstractVector; kws...)
+     @ Base sort.jl:1782
+    ...
+
+  Stacktrace:
+   [1] top-level scope
+     @ none:1
+  #+end_example
+
+  Also the size of a Tuple is immutable:
+  #+name: immutable_size
+  #+begin_src julia :exports both :results output
+    push!(dog, 7)
+  #+end_src
+
+  That will also throw an error:
+  #+RESULTS: immutable_size
+  #+begin_example
+  ERROR: MethodError: no method matching push!(::Tuple{String, Int64, String}, ::Int64)
+  The function `push!` exists, but no method is defined for this combination of argument types.
+
+  Closest candidates are:
+    push!(::Any, ::Any, !Matched::Any)
+     @ Base abstractarray.jl:3584
+    push!(::Any, ::Any, !Matched::Any, !Matched::Any...)
+     @ Base abstractarray.jl:3585
+    push!(!Matched::Vector{Any}, ::Any)
+     @ Base array.jl:1354
+    ...
+
+  Stacktrace:
+   [1] top-level scope
+     @ none:1
+  #+end_example
+
+  So the utility of a Tuple is much more limited, but the powerful thing you can
+  do with a Tuple is called [[https://javascript.info/destructuring-assignment][destructuring assignment]]:
+  #+name: destructure_assignment
+  #+begin_src julia :exports both :results output
+    (name, age, breed) = dog
+
+    name
+    age
+    breed
+  #+end_src
+
+  This allows you to set variables based on the contents of the Tuple:
+  #+RESULTS: destructure_assignment
+  : ("miso", 5, "border collie")
+  : 
+  : "miso"
+  : 5
+  : "border collie"
+
+** Misc
+   I saw this example of a way to exchange the values of two variables using
+   Tuples in a very "Julia" way. I thought it was too cool to leave unmentioned:
+   #+name: misc_tuple
+   #+begin_src julia :exports both :results output
+     a = 5
+     b = 3
+
+     (a, b) = (b, a)
+
+     a
+     b
+   #+end_src
+
+   In this example we use destructure assignment to swap the contents of two
+   variables without using a swap variable:
+   #+RESULTS: misc_tuple
+   : 5
+   : 3
+   : 
+   : (3, 5)
+   : 
+   : 3
+   : 5
