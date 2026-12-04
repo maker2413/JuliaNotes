@@ -31,3 +31,7 @@ cat = (
 )
 
 typeof(cat)
+
+println(cat[1])
+
+println(cat.name)

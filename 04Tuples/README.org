@@ -143,5 +143,25 @@ data. This is exactly when the Tuple can come in handy.
     typeof(cat)
   #+end_src
 
+  We can see that we have a data type of ~NamedTuple~:
   #+RESULTS: named_tuple
   : @NamedTuple{name::String, age::Int64, breed::String}
+
+  NamedTuples can be indexed by an index number just like Tuples, but they can
+  also be indexed by name:
+  #+name: named_tuple_index
+  #+begin_src julia :exports both :results output
+    println(cat[1])
+
+    println(cat.name)
+  #+end_src
+
+  We can see that these both give us the name:
+  #+RESULTS: named_tuple_index
+  : Mochi
+  : Mochi
+
+  NamedTuples are still immutable and have an immutable order and length just
+  like regular Tuples. Both types of Tuples are incredibly memory efficient if
+  you don't need the flexibility of an Array and know the exact dimensions and
+  types of the data you are working with.
