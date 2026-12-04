@@ -26,10 +26,10 @@ to have.
   #+name: short_circuit
   #+begin_src julia :exports both :results output
     # Short circuiting AND
-    2 == 2 && 3 > 2
+    println(2 == 2 && 3 > 2)
 
     # Short circuiting OR
-    4 == 2 || 3 > 2
+    println(4 == 2 || 3 > 2)
   #+end_src
 
   These both evaluate to ~true~:
@@ -41,7 +41,7 @@ to have.
   #+name: bitwise
   #+begin_src julia :exports both :results output
     # Bitwise AND
-    (2 == 2) & (3 > 2)
+    println((2 == 2) & (3 > 2))
 
     #=
     These are wrapped in parenthesis because bitwise operators
@@ -50,7 +50,7 @@ to have.
     =# 
 
     # Bitwise OR
-    (4 == 2) | (3 > 2)
+    println((4 == 2) | (3 > 2))
   #+end_src
 
   These also both evaluate to ~true~:
@@ -69,7 +69,7 @@ to have.
   Finally it is worth noting that in Julia boolean values have there own numeric
   values:
   #+name: boolean_math
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     # true = 1 and false = 0
     false + true + true
   #+end_src
@@ -92,7 +92,7 @@ to have.
   It is worth noting at this point if you ever want to see the type of value in
   Julia you can use ~typeof()~:
   #+name: int
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     # Int64
     typeof(-3)
   #+end_src
@@ -104,7 +104,7 @@ to have.
   By default in Julia numbers, like =-3= default to 64bit integers. We also have
   floats:
   #+name: float
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     # Float64
     typeof(1.2)
   #+end_src
@@ -120,7 +120,7 @@ to have.
   When declaring a variable you can also declare the datatype of the variable
   using ~::~:
   #+name: float32
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     example::Float32 = 1.2
 
     typeof(example)
@@ -133,7 +133,7 @@ to have.
   More precision can make a big difference when it comes to floats because
   computers aren't all that accurate when it comes to floating point math:
   #+name: precision
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     0.1 + 0.2
   #+end_src
 
@@ -142,10 +142,13 @@ to have.
   : 0.30000000000000004
 
 * Rational Numbers
+  #+begin_src julia :exports none :results none
+    # ==========Numbers==========
+  #+end_src
   Julia also has support for rational numbers. If you were to do the following
   you would get a Float64 like above:
   #+name: nonrational
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     typeof(1/3)
   #+end_src
 
@@ -156,7 +159,7 @@ to have.
   In Julia though we also have access to rational numbers. If we wanted to have
   a true fraction of =1= over =3= we can use ~//~:
   #+name: rational
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     typeof(1//3)
   #+end_src
 
@@ -167,7 +170,7 @@ to have.
   You can even perform basic math operations with Rational numbers just like you
   would with any traditional number:
   #+name: rationalmath
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     1//3 + 1//7
   #+end_src
 
@@ -181,24 +184,25 @@ to have.
   even built directly into Julia:
   #+name: pi
   #+begin_src julia :exports both :results output
-    typeof(pi)
-    pi
+    println(typeof(pi))
+    println(Float64(pi))
   #+end_src
 
-  See:
+  I did have to cast ~pi~ to a ~Float64~ to get the value of it, but other than
+  that we can see we get:
   #+RESULTS: pi
   : Irrational{:π}
-  : π = 3.1415926535897...
+  : 3.141592653589793
 
 * Characters and Strings
   Julia has support for characters and strings like most languages. Characters
   are denoted by single quotes and strings are denoted by double quotes:
   #+name: charsandstrings
   #+begin_src julia :exports both :results output
-    typeof('a')
-    typeof("b")
+    println(typeof('a'))
+    println(typeof("b"))
 
-    typeof("Hello World!")
+    println(typeof("Hello World!"))
   #+end_src
 
   These represent:
@@ -231,8 +235,6 @@ to have.
 
   This gives us:
   #+RESULTS: concatenate
-  : "Hello,"
-  : " World!"
   : Hello, World!
   : Hello, Steve!
 
@@ -241,12 +243,12 @@ to have.
   your code by typing a backslash, followed by the name, and followed by
   pressing tab. For emojis you have to put the name in colons:
   #+name: unicode
-  #+begin_src julia
+  #+begin_src julia :exports both :results output
     # \alpha<tab>
-    typeof('α')
+    println(typeof('α'))
 
     # \:dog:<tab>
-    typeof('🐶')
+    println(typeof('🐶'))
   #+end_src
 
   Both of these are characters:
@@ -258,18 +260,18 @@ to have.
   emojis, but it is a loose standard in Julia to use them for well known numbers
   in mathematics:
   #+name: euler
-  #+begin_src julia
+  #+begin_src julia :exports both :results output
     # \pi<tab>
-    π
+    println("π = ", Float64(π))
 
     # \euler<tab>
-    ℯ
+    println("ℯ = ", Float64(ℯ))
   #+end_src
 
   See:
   #+RESULTS: euler
-  : π = 3.1415926535897...
-  : ℯ = 2.7182818284590...
+  : π = 3.141592653589793
+  : ℯ = 2.718281828459045
 
 * Misc
   We will cover functions later, but it is possibly cool at this point to know
@@ -278,7 +280,7 @@ to have.
   result to be. This can be quite powerful when combined with irrational
   numbers, like =pi=:
   #+name: roundpi
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     round(pi; digits=5)
   #+end_src
 
@@ -290,7 +292,7 @@ to have.
   the topic of math, but in Julia when working with large numbers you can use
   ~_~ to make your numbers more readable:
   #+name: largenumber
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     1000000 == 1_000_000
   #+end_src
 
@@ -303,8 +305,8 @@ to have.
   also show the ~sqrt~ function which gives the square root a number:
   #+name: sqrt
   #+begin_src julia :exports both :results output
-    sqrt(4)
-    typeof(sqrt(4))
+    println(sqrt(4))
+    println(typeof(sqrt(4)))
   #+end_src
 
   This gives us:
@@ -318,7 +320,7 @@ to have.
   much memory to allocate and will often assume the worst case scenario, in this
   case a ~Float64~. This also happens when we divide integers:
   #+name: division
-  #+begin_src julia :exports both :results output
+  #+begin_src julia :exports both :results value
     typeof(4/2)
   #+end_src
 
@@ -330,11 +332,11 @@ to have.
   operation and for this reason will always return an Integer:
   #+name: div
   #+begin_src julia :exports both :results output
-    div(4, 2)
-    typeof(div(4,2))
+    println(div(4, 2))
+    println(typeof(div(4,2)))
 
-    div(5, 2)
-    typeof(div(5,2))
+    println(div(5, 2))
+    println(typeof(div(5,2)))
   #+end_src
 
   The quotient of both of these operations is =2= of type ~Int64~:

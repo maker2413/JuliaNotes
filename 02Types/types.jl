@@ -5,13 +5,13 @@ true
 false
 
 # Short circuiting AND
-2 == 2 && 3 > 2
+println(2 == 2 && 3 > 2)
 
 # Short circuiting OR
-4 == 2 || 3 > 2
+println(4 == 2 || 3 > 2)
 
 # Bitwise AND
-(2 == 2) & (3 > 2)
+println((2 == 2) & (3 > 2))
 
 #=
 These are wrapped in parenthesis because bitwise operators
@@ -20,7 +20,7 @@ this for now.
 =# 
 
 # Bitwise OR
-(4 == 2) | (3 > 2)
+println((4 == 2) | (3 > 2))
 
 # true = 1 and false = 0
 false + true + true
@@ -39,19 +39,21 @@ typeof(example)
 
 0.1 + 0.2
 
+# ==========Numbers==========
+
 typeof(1/3)
 
 typeof(1//3)
 
 1//3 + 1//7
 
-typeof(pi)
-pi
+println(typeof(pi))
+println(Float64(pi))
 
-typeof('a')
-typeof("b")
+println(typeof('a'))
+println(typeof("b"))
 
-typeof("Hello World!")
+println(typeof("Hello World!"))
 
 print("\"Hello\"\nWorld!")
 
@@ -62,28 +64,28 @@ println(s1 * s2)
 println("$s1 Steve!")
 
 # \alpha<tab>
-typeof('α')
+println(typeof('α'))
 
 # \:dog:<tab>
-typeof('🐶')
+println(typeof('🐶'))
 
 # \pi<tab>
-π
+println("π = ", Float64(π))
 
 # \euler<tab>
-ℯ
+println("ℯ = ", Float64(ℯ))
 
 round(pi; digits=5)
 
 1000000 == 1_000_000
 
-sqrt(4)
-typeof(sqrt(4))
+println(sqrt(4))
+println(typeof(sqrt(4)))
 
 typeof(4/2)
 
-div(4, 2)
-typeof(div(4,2))
+println(div(4, 2))
+println(typeof(div(4,2)))
 
-div(5, 2)
-typeof(div(5,2))
+println(div(5, 2))
+println(typeof(div(5,2)))
