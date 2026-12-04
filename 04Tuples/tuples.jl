@@ -1,5 +1,5 @@
 #!/usr/bin/env julia
-dog = ("miso", 5, "border collie")
+dog = ("Miso", 5, "Border Collie")
 
 typeof(dog)
 
@@ -13,14 +13,21 @@ push!(dog, 7)
 
 (name, age, breed) = dog
 
-name
-age
-breed
+println(name)
+println(age)
+println(breed)
 
 a = 5
 b = 3
 
+println("a: $a, b: $b")
 (a, b) = (b, a)
+println("a: $a, b: $b")
 
-a
-b
+cat = (
+    name = "Mochi",
+    age = 6,
+    breed = "Domestic Long Hair"
+)
+
+typeof(cat)

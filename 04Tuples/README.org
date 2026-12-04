@@ -13,27 +13,25 @@ data. This is exactly when the Tuple can come in handy.
 * Tuples
   In Julia a Tuple can be constructed with a pair of parenthesis ~()~:
   #+name: first_tuple
-  #+begin_src julia :exports both :results output
-    dog = ("miso", 5, "border collie")
+  #+begin_src julia :exports both :results value
+    dog = ("Miso", 5, "Border Collie")
 
     typeof(dog)
   #+end_src
 
   This gives us a Tuple that contains a String, an Int64, and a String:
   #+RESULTS: first_tuple
-  : ("miso", 5, "border collie")
-  : 
   : Tuple{String, Int64, String}
 
   Just like an Array you can index into a Tuple like so:
-  #+name index_tuple
-  #+begin_src julia :exports both :results output
+  #+name: index_tuple
+  #+begin_src julia :exports both :results value
     dog[1]
   #+end_src
 
   And just like Arrays in Julia they are 1 based indexed:
-  #+RESULTS:
-  : "miso"
+  #+RESULTS: index_tuple
+  : Miso
 
   Unlike an Array though Tuples are immutable meaning the values can not be
   changed:
@@ -44,11 +42,9 @@ data. This is exactly when the Tuple can come in handy.
 
   We can see we get an error:
   #+RESULTS: immutable_tuple
-  : ERROR: MethodError: no method matching setindex!(::Tuple{String, Int64, String}, ::Int64, ::Int64)
+  : LoadError: MethodError: no method matching setindex!(::Tuple{String, Int64, String}, ::Int64, ::Int64)
   : The function `setindex!` exists, but no method is defined for this combination of argument types.
-  : Stacktrace:
-  :  [1] top-level scope
-  :    @ none:1
+  : in expression starting at /tmp/babel-H6aJAE/julia-vterm-src-tbReuS:1
 
   The order of the elements in a Tuple is also immutable:
   #+name: immutable_order
@@ -59,7 +55,7 @@ data. This is exactly when the Tuple can come in handy.
   See that also throws an error:
   #+RESULTS: immutable_order
   #+begin_example
-  ERROR: MethodError: no method matching sort(::Tuple{String, Int64, String})
+  LoadError: MethodError: no method matching sort(::Tuple{String, Int64, String})
   The function `sort` exists, but no method is defined for this combination of argument types.
 
   Closest candidates are:
@@ -71,9 +67,7 @@ data. This is exactly when the Tuple can come in handy.
      @ Base sort.jl:1782
     ...
 
-  Stacktrace:
-   [1] top-level scope
-     @ none:1
+  in expression starting at /tmp/babel-H6aJAE/julia-vterm-src-xyKOgM:1
   #+end_example
 
   Also the size of a Tuple is immutable:
@@ -85,7 +79,7 @@ data. This is exactly when the Tuple can come in handy.
   That will also throw an error:
   #+RESULTS: immutable_size
   #+begin_example
-  ERROR: MethodError: no method matching push!(::Tuple{String, Int64, String}, ::Int64)
+  LoadError: MethodError: no method matching push!(::Tuple{String, Int64, String}, ::Int64)
   The function `push!` exists, but no method is defined for this combination of argument types.
 
   Closest candidates are:
@@ -97,9 +91,7 @@ data. This is exactly when the Tuple can come in handy.
      @ Base array.jl:1354
     ...
 
-  Stacktrace:
-   [1] top-level scope
-     @ none:1
+  in expression starting at /tmp/babel-H6aJAE/julia-vterm-src-xE1X4t:1
   #+end_example
 
   So the utility of a Tuple is much more limited, but the powerful thing you can
@@ -108,18 +100,16 @@ data. This is exactly when the Tuple can come in handy.
   #+begin_src julia :exports both :results output
     (name, age, breed) = dog
 
-    name
-    age
-    breed
+    println(name)
+    println(age)
+    println(breed)
   #+end_src
 
   This allows you to set variables based on the contents of the Tuple:
   #+RESULTS: destructure_assignment
-  : ("miso", 5, "border collie")
-  : 
-  : "miso"
+  : Miso
   : 5
-  : "border collie"
+  : Border Collie
 
 ** Misc
    I saw this example of a way to exchange the values of two variables using
@@ -129,19 +119,29 @@ data. This is exactly when the Tuple can come in handy.
      a = 5
      b = 3
 
+     println("a: $a, b: $b")
      (a, b) = (b, a)
-
-     a
-     b
+     println("a: $a, b: $b")
    #+end_src
 
    In this example we use destructure assignment to swap the contents of two
    variables without using a swap variable:
    #+RESULTS: misc_tuple
-   : 5
-   : 3
-   : 
-   : (3, 5)
-   : 
-   : 3
-   : 5
+   : a: 5, b: 3
+   : a: 3, b: 5
+
+* NamedTuple
+  A NamedTuple is a Tuple that has a name assigned to each of it's elements:
+  #+name: named_tuple
+  #+begin_src julia :exports both :results value
+    cat = (
+        name = "Mochi",
+        age = 6,
+        breed = "Domestic Long Hair"
+    )
+
+    typeof(cat)
+  #+end_src
+
+  #+RESULTS: named_tuple
+  : @NamedTuple{name::String, age::Int64, breed::String}
