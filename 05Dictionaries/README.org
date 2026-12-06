@@ -32,5 +32,33 @@ as Hash Tables, but in Julia they are called Dictionaries.
     typeof(dog)
   #+end_src
 
+  We can see we are given a Dict that uses ~Any~, ~Any~ for its key-value pairs:
   #+RESULTS: first_dict
   : Dict{Any, Any}
+
+  As a side note in the above example to show that Dictionaries can truly store
+  any data data type in the key or value I used a few [[../Symbols/README.org][Symbol]] data types. Symbols
+  are a somewhat complex idea in Julia, but due to the fact that they have
+  similar characteristics to a string, but do not take up memory they are
+  sometimes used as a key.
+
+  A Dictionary in Julia is an unordered collection so it may be displayed in a
+  different order than it was declared in your code. This also means that
+  because a Dictionary is unordered you can not ~sort~ a Dictionary.
+
+  To access the values of a Dictionary you simply need to provide the key to the
+  value you would like to access:
+  #+name: access_dictionary
+  #+begin_src julia :exports both :results output
+    println(dog["name"])
+
+    println(dog[:age])
+
+    println(dog[23])
+  #+end_src
+
+  We can see that we were able to access the values of our Dictionary:
+  #+RESULTS: access_dictionary
+  : Miso
+  : 5
+  : Border Collie

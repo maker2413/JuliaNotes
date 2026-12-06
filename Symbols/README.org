@@ -1,0 +1,11 @@
+#+TITLE: Symbols
+
+Symbols are a data type in Julia that represent an [[https://en.wikipedia.org/wiki/String_interning][interned string]]. Symbols are
+a metaprogramming concept:
+https://docs.julialang.org/en/v1/manual/metaprogramming/#Symbols.
+
+A Symbol is a data type that looks like a string, but unlike a string it does
+not take up any memory, because of this unique characteristic you will sometimes
+see a Symbol used in situations where a string may be used in other
+languages. For a example one more common use case for a Symbol is for a key in a
+dictionary.

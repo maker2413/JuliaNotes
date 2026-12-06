@@ -171,3 +171,6 @@ handle your data. This is exactly when the Tuple can come in handy.
   like regular Tuples. Both types of Tuples are incredibly memory efficient if
   you don't need the flexibility of an Array and know the exact dimensions and
   types of the data you are working with.
+
+  An interesting fact about NamedTuples are that the names in the Tuples are
+  actually not strings and are in fact [[../Symbols/README.org][Symbols]].

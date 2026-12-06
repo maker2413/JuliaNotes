@@ -8,3 +8,9 @@ dog = Dict(
 )
 
 typeof(dog)
+
+println(dog["name"])
+
+println(dog[:age])
+
+println(dog[23])
