@@ -62,3 +62,45 @@ as Hash Tables, but in Julia they are called Dictionaries.
   : Miso
   : 5
   : Border Collie
+
+  Unlike a Tuple and similar to an Array the values of a Dictionary are mutable:
+  #+name: mutable_values
+  #+begin_src julia :exports both :results value
+    dog["name"] = "Doug"
+    dog[:age] = [1 2 3]
+    dog[23] = :breed
+
+    dog
+  #+end_src
+
+  We can see that we fully updated the Dictionary:
+  #+RESULTS: mutable_values
+  : Dict{Any, Any}("name" => "Doug", :age => [1 2 3], 23 => :breed)
+
+  To add a new value to a Dictionary you simple have to use a new key:
+  #+name: adding_values
+  #+begin_src julia :exports both :results value
+    dog[:email] = "dog@woof.com"
+
+    dog
+  #+end_src
+
+  We can see that we added another value to our Dictionary:
+  #+RESULTS: adding_values
+  : Dict{Any, Any}("name" => "Doug", :age => [1 2 3], 23 => :breed, :email => "dog@woof.com")
+
+  Values can be removed with ~pop!~:
+  #+name: remove_values
+  #+begin_src julia :exports both :results value
+    pop!(dog, 23)
+
+    dog
+  #+end_src
+
+  We can see our value has been removed:
+  #+RESULTS: remove_values
+  : Dict{Any, Any}("name" => "Doug", :age => [1 2 3], :email => "dog@woof.com")
+
+  That covers the basics of using a Dictionary in Julia. Dictionaries are
+  incredibly versatile as you saw, but they do consume a lot of memory so make
+  sure you don't use them without considering if you actually need them.
