@@ -1,0 +1,13 @@
+#+TITLE: Structs
+#+PROPERTY: header-args:julia :session struct
+#+PROPERTY: header-args:julia+ :tangle struct.jl
+#+PROPERTY: header-args:julia+ :results output
+#+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
+
+We have covered various Data Structures like Tuples, Arrays, and Dictionaries,
+but now we are going to learn how we can make our own Data Structures.
+
+* Structs
+  #+begin_src julia :exports none :results none
+    # ==========Structs==========
+  #+end_src
