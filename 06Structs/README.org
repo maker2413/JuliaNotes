@@ -61,5 +61,32 @@ data type for that field.
     mydog.name
   #+end_src
 
+  This gives us the value in the name field:
   #+RESULTS: access_values
   : Miso
+
+  Since we declared our struct is mutable we can also change the values:
+  #+name: mutable_struct
+  #+begin_src julia :exports both :results value
+    mydog.name = "Woof"
+
+    mydog.name
+  #+end_src
+
+  We can see that we updated the name:
+  #+RESULTS: mutable_struct
+  : Woof
+
+  A mutable struct can have it's values updated, but it can not have new fields
+  added to the struct:
+  #+name: immutable_field
+  #+begin_src julia :exports both :results value
+    mydog.email = "woof@bowwow.org"
+  #+end_src
+
+  We can see that we get an error:
+  #+RESULTS: immutable_field
+  : LoadError: FieldError: type Dog has no field `email`, available fields: `name`, `age`, `breed`
+  : in expression starting at /tmp/babel-n1f96v/julia-vterm-src-iXEbsW:1
+
+  That is the basics of structs in Julia. The next chapter will go over [[../07ControlFlow/README.org][Control Flow]].

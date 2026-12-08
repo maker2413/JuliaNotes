@@ -17,3 +17,9 @@ println(typeof(mydog))
 println(mydog)
 
 mydog.name
+
+mydog.name = "Woof"
+
+mydog.name
+
+mydog.email = "woof@bowwow.org"

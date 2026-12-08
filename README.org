@@ -15,6 +15,7 @@ tense. So far I have been following this guide:
   - 4. :: [[./04Tuples/README.org][Tuples]]
   - 5. :: [[./05Dictionaries/README.org][Dictionaries]]
   - 6. :: [[./06Structs/README.org][Structs]]
+  - 7. :: [[./07ControlFlow/README.org][Control Flow]]
 
 * Julia Advanced Topics
   - 1. :: [[./Symbols/README.org][Symbols]]
