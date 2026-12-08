@@ -5,9 +5,61 @@
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
 
 We have covered various Data Structures like Tuples, Arrays, and Dictionaries,
-but now we are going to learn how we can make our own Data Structures.
+but now we are going to learn how we can make our own custom Data
+Structures. This is where the ~struct~ comes in. A ~struct~ is a custom
+user-defined collection of named fields. For each named field you can define the
+data type for that field.
 
 * Structs
   #+begin_src julia :exports none :results none
     # ==========Structs==========
   #+end_src
+  In Julia a struct can be declared using the ~struct~ keyword followed by the
+  name of your struct:
+  #+name: first_struct
+  #+begin_src julia :results none
+    mutable struct Dog
+        name::String
+        age::Integer
+        breed::String
+    end
+  #+end_src
+
+  By default structs in Juila are immutable so in the above example we used
+  ~mutable~ to make our struct mutable. By convention the name of your struct
+  will normally begin with an uppercase letter. In the above example we declared
+  a data type for each of our fields. If you do not do this Julia will assign
+  your field the type of ~Any~. Also in the above example ~Integer~ is a general
+  data type covering all of the different types of integers available in Julia.
+
+  Well all we have actually done is declare out custom data structure and made
+  it available to use so now let's actually create an instance of our struct:
+  #+name: use_struct
+  #+begin_src julia :exports both :results output
+    mydog = Dog(
+        "Miso",
+        5,
+        "Border Collie"
+    )
+
+    println(typeof(mydog))
+    println(mydog)
+  #+end_src
+
+  When creating an instance of your struct you can simply provide the value of
+  the fields in the order they were declared separated by commas. It is also
+  worth noting that the data type of our instance is ~Dog~ since that is the
+  data structure we declared:
+  #+RESULTS: use_struct
+  : Dog
+  : Dog("Miso", 5, "Border Collie")
+
+  To access the field values of our instance we simply need to do the
+  following:
+  #+name: access_values
+  #+begin_src julia :exports both :results value
+    mydog.name
+  #+end_src
+
+  #+RESULTS: access_values
+  : Miso
