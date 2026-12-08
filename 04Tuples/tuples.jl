@@ -19,6 +19,11 @@ println(name)
 println(age)
 println(breed)
 
+x, y = 1, 2
+
+println(x)
+println(y)
+
 a = 5
 b = 3
 

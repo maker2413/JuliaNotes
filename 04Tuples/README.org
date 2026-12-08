@@ -115,6 +115,22 @@ handle your data. This is exactly when the Tuple can come in handy.
   : Border Collie
 
 ** Misc
+   It is worth briefly mentioning that in Julia the parenthesis are optional when
+   you are perform a destructuring assignment:
+   #+name: optional_parenthesis
+   #+begin_src julia :exports both :results output
+     x, y = 1, 2
+
+     println(x)
+     println(y)
+   #+end_src
+
+   In the above example we are technically destructuring the Tuple ~(1, 2)~ into
+   variables x and y:
+   #+RESULTS: optional_parenthesis
+   : 1
+   : 2
+
    I saw this example of a way to exchange the values of two variables using
    Tuples in a very "Julia" way. I thought it was too cool to leave unmentioned:
    #+name: misc_tuple

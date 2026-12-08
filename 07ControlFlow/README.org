@@ -4,7 +4,29 @@
 #+PROPERTY: header-args:julia+ :results output
 #+PROPERTY: header-args:julia+ :shebang "#!/usr/bin/env julia"
 
+The last series of chapters were really about how to store various forms of
+data. Now that we have a grasp on that this section will cover control flow
+concepts like if/else, ternary, and different loops.
+
 * If
   #+begin_src julia :exports none :results none
     # ==========If==========
+  #+end_src
+  To begin this section let's setup some variables to play with and define some
+  tasks to test with. In Julia you can assign a function to another function
+  name just like you can with variables. The only difference is you need to
+  include a set of parenthesis at the end of the new function names:
+  #+name: task_declaration
+  #+begin_src julia :exports none :results none
+    task_1() = println("$x > $y")
+
+    task_2() = println("$x < $y")
+
+    task_3() = println("$x == $y")
+  #+end_src
+
+  We should also declare our test variables:
+  #+name: variable_declaration
+  #+begin_src julia :exports none :results none
+    x, y = 1, 2
   #+end_src
