@@ -30,3 +30,41 @@ concepts like if/else, ternary, and different loops.
   #+begin_src julia :exports none :results none
     x, y = 1, 2
   #+end_src
+
+  We can use these to showcase if/else statements:
+  #+name: if_else
+  #+begin_src julia :exports both :results output
+    if x > y
+        task_1()
+    elseif x < y
+        task_2()
+    else
+        task_3()
+    end
+  #+end_src
+
+  We can see that we hit our second task:
+  #+RESULTS: if_else
+  : 1 < 2
+
+* Ternary
+  #+begin_src julia :exports none :results none
+    # ==========Ternary==========
+  #+end_src
+  Similar to many other programming languages Julia also has support for Ternary
+  operators. If we reuse our ~x~ and ~y~ variables from above we can do the
+  following:
+  #+name: ternary
+  #+begin_src julia :exports both :results output
+    x > y ? task_1() : (x < y ? task_2() : task_3())
+  #+end_src
+
+  Again we hit the second task:
+  #+RESULTS: ternary
+  : 1 < 2
+
+  We did do a little bit of shenanigans in the above example though because we
+  nested ternary operations to recreate our if, elseif, and else block from
+  above. Normally when I am working with Ternary conditionals I would not nest
+  like this because if I need more than 2 comparisons I would just use an
+  if/else block.
