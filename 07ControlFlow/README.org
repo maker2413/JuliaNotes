@@ -68,3 +68,29 @@ concepts like if/else, ternary, and different loops.
   above. Normally when I am working with Ternary conditionals I would not nest
   like this because if I need more than 2 comparisons I would just use an
   if/else block.
+
+* While
+  #+begin_src julia :exports none :results none
+    # ==========While==========
+  #+end_src
+  Like any proper programming language Julia has while loops:
+  #+name: while
+  #+begin_src julia :exports both :results output
+    i = 1
+
+    while i <= 9
+        println(i)
+        i += 1
+    end
+  #+end_src
+
+  #+RESULTS: while
+  : 1
+  : 2
+  : 3
+  : 4
+  : 5
+  : 6
+  : 7
+  : 8
+  : 9

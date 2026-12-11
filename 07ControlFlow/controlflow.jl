@@ -20,3 +20,12 @@ end
 # ==========Ternary==========
 
 x > y ? task_1() : (x < y ? task_2() : task_3())
+
+# ==========While==========
+
+i = 1
+
+while i <= 9
+    println(i)
+    i += 1
+end
